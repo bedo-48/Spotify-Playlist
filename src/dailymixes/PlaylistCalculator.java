@@ -1,7 +1,7 @@
 package dailymixes;
 
-import java.util.Arrays;
 import list.AList;
+import java.util.Arrays;
 
 /**
  * Handles playlist selection and song placement logic.
@@ -11,10 +11,20 @@ import list.AList;
  */
 public class PlaylistCalculator {
 
+    /**
+     * Number of playlists supported in the system.
+     */
     public static final int NUM_PLAYLISTS = 3;
-    public static final int MIN_PERCENT = 0;
-    public static final int MAX_PERCENT = 100;
 
+    /**
+     * Minimum valid genre percentage.
+     */
+    public static final int MIN_PERCENT = 0;
+
+    /**
+     * Maximum valid genre percentage.
+     */
+    public static final int MAX_PERCENT = 100;
     private ArrayQueue<Song> songQueue;
     private Playlist[] playlists;
     private AList<Song> rejectedTracks;

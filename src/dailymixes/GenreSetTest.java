@@ -6,7 +6,7 @@ import student.TestCase;
  * Tests for the GenreSet class.
  * 
  * @author Obed Mavungu
- * @version 2026.04.07
+ * @version 2026.04.14
  */
 public class GenreSetTest extends TestCase {
 
@@ -29,7 +29,7 @@ public class GenreSetTest extends TestCase {
 
 
     /**
-     * Tests the constructor and getters.
+     * Tests constructor and getters.
      */
     public void testConstructorAndGetters() {
         assertEquals(20, set1.getPop());
@@ -56,9 +56,9 @@ public class GenreSetTest extends TestCase {
 
 
     /**
-     * Tests isLessThanOrEqualTo when values are equal.
+     * Tests isLessThanOrEqualTo for equal sets.
      */
-    public void testIsLessThanOrEqualToEqualCase() {
+    public void testIsLessThanOrEqualToEqual() {
         assertTrue(set1.isLessThanOrEqualTo(set3));
     }
 
@@ -81,7 +81,7 @@ public class GenreSetTest extends TestCase {
 
 
     /**
-     * Tests isWithinRange on the exact boundaries.
+     * Tests isWithinRange on boundaries.
      */
     public void testIsWithinRangeBoundary() {
         GenreSet boundary = new GenreSet(10, 70, 30);
@@ -138,7 +138,7 @@ public class GenreSetTest extends TestCase {
 
 
     /**
-     * Tests compareTo when this object is smaller.
+     * Tests compareTo when smaller.
      */
     public void testCompareToLessThan() {
         GenreSet smaller = new GenreSet(1, 1, 1);
@@ -148,7 +148,7 @@ public class GenreSetTest extends TestCase {
 
 
     /**
-     * Tests compareTo when this object is greater.
+     * Tests compareTo when greater.
      */
     public void testCompareToGreaterThan() {
         GenreSet bigger = new GenreSet(5, 5, 5);
@@ -160,7 +160,102 @@ public class GenreSetTest extends TestCase {
     /**
      * Tests toString.
      */
+    public void testToString1() {
+        assertEquals("Pop:20 Rock:51 Country:43", set1.toString());
+    }
+
+
+    /**
+     * Tests isWithinRange when pop is out of range.
+     */
+    public void testIsWithinRangePopOutOfRange() {
+        GenreSet outsidePop = new GenreSet(20, 90, 43);
+        assertFalse(outsidePop.isWithinRange(minSet, maxSet));
+    }
+
+
+    /**
+     * Tests isWithinRange when values are within range.
+     */
+    public void testIsWithinRangeTrue1() {
+        GenreSet inside = new GenreSet(20, 60, 50);
+        assertTrue(inside.isWithinRange(minSet, maxSet));
+    }
+
+
+    /** * Tests equals with equal objects. */
+    public void testEqualsEqual1() {
+        assertTrue(set1.equals(set3));
+    }
+
+
+    /** * Tests equals with different objects. */
+    public void testEqualsNotEqual1() {
+        assertFalse(set1.equals(set2));
+    }
+
+
+    /** * Tests equals with self. */
+    public void testEqualsSelf1() {
+        assertTrue(set1.equals(set1));
+    }
+
+
+    /** * Tests equals with null. */
+    public void testEqualsNull1() {
+        assertFalse(set1.equals(null));
+    }
+
+
+    /** * Tests equals with a different type. */
+    public void testEqualsDifferentType1() {
+        assertFalse(set1.equals("hello"));
+    }
+
+
+    /** * Tests toString. */
     public void testToString() {
         assertEquals("Pop:20 Rock:51 Country:43", set1.toString());
     }
+
+
+    /**
+     * Tests isLessThanOrEqualTo when all values are less or equal.
+     */
+    public void testIsLessThanOrEqualAllTrue() {
+        GenreSet a = new GenreSet(10, 20, 30);
+        GenreSet b = new GenreSet(20, 30, 40);
+        assertTrue(a.isLessThanOrEqualTo(b));
+    }
+
+
+    /**
+     * Tests isLessThanOrEqualTo when pop is greater.
+     */
+    public void testIsLessThanOrEqualPopFalse() {
+        GenreSet a = new GenreSet(50, 20, 30);
+        GenreSet b = new GenreSet(20, 30, 40);
+        assertFalse(a.isLessThanOrEqualTo(b));
+    }
+
+
+    /**
+     * Tests isLessThanOrEqualTo when rock is greater.
+     */
+    public void testIsLessThanOrEqualRockFalse() {
+        GenreSet a = new GenreSet(10, 50, 30);
+        GenreSet b = new GenreSet(20, 30, 40);
+        assertFalse(a.isLessThanOrEqualTo(b));
+    }
+
+
+    /**
+     * Tests isLessThanOrEqualTo when country is greater.
+     */
+    public void testIsLessThanOrEqualCountryFalse() {
+        GenreSet a = new GenreSet(10, 20, 50);
+        GenreSet b = new GenreSet(20, 30, 40);
+        assertFalse(a.isLessThanOrEqualTo(b));
+    }
+
 }

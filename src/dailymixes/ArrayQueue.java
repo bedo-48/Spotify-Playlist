@@ -88,7 +88,6 @@ public class ArrayQueue<T> implements QueueInterface<T> {
         if (isEmpty()) {
             throw new EmptyQueueException();
         }
-
         return queue[dequeueIndex];
     }
 

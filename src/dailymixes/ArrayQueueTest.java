@@ -235,4 +235,30 @@ public class ArrayQueueTest extends TestCase {
         assertEquals(3, smallQueue.getSize());
         assertEquals("[A, B, C]", smallQueue.toString());
     }
+
+
+    /**
+     * Tests the default constructor.
+     */
+    public void testDefaultConstructor() {
+        ArrayQueue<String> defaultQueue = new ArrayQueue<String>();
+
+        assertTrue(defaultQueue.isEmpty());
+        assertEquals(0, defaultQueue.getSize());
+        assertEquals(ArrayQueue.DEFAULT_CAPACITY + 1, defaultQueue
+            .getLengthOfUnderlyingArray());
+    }
+
+
+    /**
+     * Tests equals when queue sizes are different.
+     */
+    public void testEqualsDifferentSizes() {
+        queue.enqueue("A");
+        queue.enqueue("B");
+
+        sameQueue.enqueue("A");
+
+        assertFalse(queue.equals(sameQueue));
+    }
 }

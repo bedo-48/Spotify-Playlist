@@ -41,6 +41,63 @@ public class PlaylistTest extends TestCase {
 
 
     /**
+     * Tests compareTo when maxGenreSet decides the result.
+     */
+    public void testCompareToMaxGenreSet() {
+        Playlist p1 = new Playlist("A", 10, 20, 30, 40, 50, 60, 3);
+        Playlist p2 = new Playlist("A", 10, 20, 30, 45, 55, 65, 3);
+
+        assertTrue(p1.compareTo(p2) < 0);
+        assertTrue(p2.compareTo(p1) > 0);
+    }
+
+
+    /**
+     * Tests compareTo when name decides the result.
+     */
+    public void testCompareToName() {
+        Playlist p1 = new Playlist("Alpha", 10, 20, 30, 40, 50, 60, 3);
+        Playlist p2 = new Playlist("Beta", 10, 20, 30, 40, 50, 60, 3);
+
+        assertTrue(p1.compareTo(p2) < 0);
+        assertTrue(p2.compareTo(p1) > 0);
+    }
+
+
+    /**
+     * Tests equals with self.
+     */
+    public void testEqualsSelf() {
+        assertTrue(playlist.equals(playlist));
+    }
+
+
+    /**
+     * Tests equals when fields differ.
+     */
+    public void testEqualsDifferentFields() {
+        Playlist differentName = new Playlist("Different", 10, 20, 30, 50, 60,
+            70, 3);
+
+        assertFalse(playlist.equals(differentName));
+    }
+
+
+    /**
+     * Tests equals when songs inside playlists differ.
+     */
+    public void testEqualsDifferentSongs() {
+        Playlist p1 = new Playlist("Favorites", 10, 20, 30, 50, 60, 70, 3);
+        Playlist p2 = new Playlist("Favorites", 10, 20, 30, 50, 60, 70, 3);
+
+        p1.addSong(new Song("Song1", 20, 30, 40, "Favorites"));
+        p2.addSong(new Song("Song2", 20, 30, 40, "Favorites"));
+
+        assertFalse(p1.equals(p2));
+    }
+
+
+    /**
      * Tests spaces left.
      */
     public void testGetSpacesLeft() {
@@ -148,5 +205,45 @@ public class PlaylistTest extends TestCase {
         assertEquals("Playlist: Favorites, # of songs: 0 (cap: 3), Requires: "
             + "Pop:10%-50%, Rock:20%-60%, Country:30%-70%", playlist
                 .toString());
+    }
+
+
+    /**
+     * Tests equals with itself.
+     */
+    public void testEqualsSelf1() {
+        assertTrue(playlist.equals(playlist));
+    }
+
+
+    /**
+     * Tests equals with an equal object.
+     */
+    public void testEqualsEqual() {
+        assertTrue(playlist.equals(samePlaylist));
+    }
+
+
+    /**
+     * Tests equals with a different playlist.
+     */
+    public void testEqualsDifferentPlaylist() {
+        assertFalse(playlist.equals(differentPlaylist));
+    }
+
+
+    /**
+     * Tests equals with null.
+     */
+    public void testEqualsNull() {
+        assertFalse(playlist.equals(null));
+    }
+
+
+    /**
+     * Tests equals with a different type.
+     */
+    public void testEqualsDifferentType() {
+        assertFalse(playlist.equals("hello"));
     }
 }
