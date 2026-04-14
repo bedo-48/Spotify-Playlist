@@ -258,4 +258,106 @@ public class GenreSetTest extends TestCase {
         assertFalse(a.isLessThanOrEqualTo(b));
     }
 
+
+    /**
+     * Tests when pop is below the minimum range.
+     */
+    public void testIsWithinRangePopBelowMin() {
+
+        GenreSet min = new GenreSet(20, 20, 20);
+        GenreSet max = new GenreSet(80, 80, 80);
+
+        GenreSet test = new GenreSet(10, 40, 40);
+
+        assertFalse(test.isWithinRange(min, max));
+    }
+
+
+    /**
+     * Tests when pop is above the maximum range.
+     */
+    public void testIsWithinRangePopAboveMax() {
+
+        GenreSet min = new GenreSet(20, 20, 20);
+        GenreSet max = new GenreSet(80, 80, 80);
+
+        GenreSet test = new GenreSet(90, 40, 40);
+
+        assertFalse(test.isWithinRange(min, max));
+    }
+
+
+    /**
+     * Tests equals when pop is different.
+     */
+    public void testEqualsDifferentPop() {
+        GenreSet a = new GenreSet(10, 20, 30);
+        GenreSet b = new GenreSet(99, 20, 30);
+
+        assertFalse(a.equals(b));
+    }
+
+
+    /**
+     * Tests equals when rock is different.
+     */
+    public void testEqualsDifferentRock() {
+        GenreSet a = new GenreSet(10, 20, 30);
+        GenreSet b = new GenreSet(10, 99, 30);
+
+        assertFalse(a.equals(b));
+    }
+
+
+    /**
+     * Tests equals when country is different.
+     */
+    public void testEqualsDifferentCountry() {
+        GenreSet a = new GenreSet(10, 20, 30);
+        GenreSet b = new GenreSet(10, 20, 99);
+
+        assertFalse(a.equals(b));
+    }
+
+
+    /**
+     * Tests equals when all values are equal.
+     */
+    public void testEqualsAllSame() {
+        GenreSet a = new GenreSet(10, 20, 30);
+        GenreSet b = new GenreSet(10, 20, 30);
+
+        assertTrue(a.equals(b));
+    }
+
+
+    /**
+     * Tests equals with itself.
+     */
+    public void testEqualsSelf11() {
+        GenreSet a = new GenreSet(10, 20, 30);
+
+        assertTrue(a.equals(a));
+    }
+
+
+    /**
+     * Tests equals with null.
+     */
+    public void testEqualsNull11() {
+        GenreSet a = new GenreSet(10, 20, 30);
+
+        assertFalse(a.equals(null));
+    }
+
+
+    /**
+     * Tests equals with a different type.
+     */
+    public void testEqualsDifferentType11() {
+        GenreSet a = new GenreSet(10, 20, 30);
+
+        assertFalse(a.equals("hello"));
+    }
+
 }

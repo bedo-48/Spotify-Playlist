@@ -118,4 +118,90 @@ public class SongTest extends TestCase {
         assertFalse(song1.equals("hello"));
     }
 
+
+    /**
+     * Tests equals when suggested playlist is different.
+     */
+    public void testEqualsDifferentSuggestedPlaylist() {
+
+        Song s1 = new Song("Song1", 20, 30, 40, "Pop");
+        Song s2 = new Song("Song1", 20, 30, 40, "Rock");
+
+        assertFalse(s1.equals(s2));
+    }
+
+
+    /**
+     * Tests equals when names are different.
+     */
+    public void testEqualsDifferentName() {
+        Song s1 = new Song("Song1", 20, 30, 40, "Pop");
+        Song s2 = new Song("Song2", 20, 30, 40, "Pop");
+
+        assertFalse(s1.equals(s2));
+    }
+
+
+    /**
+     * Tests equals when genre sets are different.
+     */
+    public void testEqualsDifferentGenreSet() {
+        Song s1 = new Song("Song1", 20, 30, 40, "Pop");
+        Song s2 = new Song("Song1", 99, 30, 40, "Pop");
+
+        assertFalse(s1.equals(s2));
+    }
+
+
+    /**
+     * Tests equals when suggested playlists are different.
+     */
+    public void testEqualsDifferentSuggestedPlaylist1() {
+        Song s1 = new Song("Song1", 20, 30, 40, "Pop");
+        Song s2 = new Song("Song1", 20, 30, 40, "Rock");
+
+        assertFalse(s1.equals(s2));
+    }
+
+
+    /**
+     * Tests equals when songs are equal.
+     */
+    public void testEqualsEqual() {
+        Song s1 = new Song("Song1", 20, 30, 40, "Pop");
+        Song s2 = new Song("Song1", 20, 30, 40, "Pop");
+
+        assertTrue(s1.equals(s2));
+    }
+
+
+    /**
+     * Tests equals with self.
+     */
+    public void testEqualsSelf1() {
+        Song s1 = new Song("Song1", 20, 30, 40, "Pop");
+
+        assertTrue(s1.equals(s1));
+    }
+
+
+    /**
+     * Tests equals with null.
+     */
+    public void testEqualsNull1() {
+        Song s1 = new Song("Song1", 20, 30, 40, "Pop");
+
+        assertFalse(s1.equals(null));
+    }
+
+
+    /**
+     * Tests equals with different type.
+     */
+    public void testEqualsDifferentType1() {
+        Song s1 = new Song("Song1", 20, 30, 40, "Pop");
+
+        assertFalse(s1.equals("hello"));
+    }
+
 }

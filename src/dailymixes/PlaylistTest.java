@@ -246,4 +246,64 @@ public class PlaylistTest extends TestCase {
     public void testEqualsDifferentType() {
         assertFalse(playlist.equals("hello"));
     }
+
+
+    /**
+     * Tests equals when names are different.
+     */
+    public void testEqualsDifferentName() {
+
+        Playlist p1 = new Playlist("A", 0, 0, 0, 100, 100, 100, 5);
+        Playlist p2 = new Playlist("B", 0, 0, 0, 100, 100, 100, 5);
+
+        assertFalse(p1.equals(p2));
+    }
+
+
+    /**
+     * Tests equals when capacity is different.
+     */
+    public void testEqualsDifferentCapacity() {
+
+        Playlist p1 = new Playlist("A", 0, 0, 0, 100, 100, 100, 5);
+        Playlist p2 = new Playlist("A", 0, 0, 0, 100, 100, 100, 10);
+
+        assertFalse(p1.equals(p2));
+    }
+
+
+    /**
+     * Tests equals when min genre set is different.
+     */
+    public void testEqualsDifferentMinGenreSet() {
+
+        Playlist p1 = new Playlist("A", 0, 0, 0, 100, 100, 100, 5);
+        Playlist p2 = new Playlist("A", 10, 0, 0, 100, 100, 100, 5);
+
+        assertFalse(p1.equals(p2));
+    }
+
+
+    /**
+     * Tests equals when max genre set is different.
+     */
+    public void testEqualsDifferentMaxGenreSet() {
+
+        Playlist p1 = new Playlist("A", 0, 0, 0, 100, 100, 100, 5);
+        Playlist p2 = new Playlist("A", 0, 0, 0, 90, 100, 100, 5);
+
+        assertFalse(p1.equals(p2));
+    }
+
+
+    /**
+     * Tests equals when playlists are equal.
+     */
+    public void testEqualsEqualPlaylists() {
+
+        Playlist p1 = new Playlist("A", 0, 0, 0, 100, 100, 100, 5);
+        Playlist p2 = new Playlist("A", 0, 0, 0, 100, 100, 100, 5);
+
+        assertTrue(p1.equals(p2));
+    }
 }

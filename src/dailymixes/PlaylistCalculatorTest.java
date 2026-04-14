@@ -338,4 +338,103 @@ public class PlaylistCalculatorTest extends TestCase {
         Song acceptableSong = new Song("GoodSong", 20, 30, 40, "");
         assertNotNull(calculator.getPlaylistForSong(acceptableSong));
     }
+
+
+    /**
+     * Tests getPlaylistForSong when a null playlist is in the array.
+     */
+    public void testGetPlaylistForSongWithNullPlaylistInArray1() {
+        Playlist[] testPlaylists = new Playlist[3];
+        testPlaylists[0] = null;
+        testPlaylists[1] = new Playlist("B", 0, 0, 0, 100, 100, 100, 5);
+        testPlaylists[2] = new Playlist("C", 0, 0, 0, 100, 100, 100, 5);
+
+        ArrayQueue<Song> queue = new ArrayQueue<Song>(10);
+        PlaylistCalculator calc = new PlaylistCalculator(queue, testPlaylists);
+
+        Song testSong = new Song("Song1", 20, 30, 40, "Pop");
+
+        assertNotNull(calc.getPlaylistForSong(testSong));
+    }
+
+
+    /**
+     * Tests getPlaylistForSong when the song is null.
+     */
+    public void testGetPlaylistForSongWithNullSong() {
+        Playlist[] testPlaylists = new Playlist[2];
+        testPlaylists[0] = new Playlist("B", 0, 0, 0, 100, 100, 100, 5);
+        testPlaylists[1] = new Playlist("C", 0, 0, 0, 100, 100, 100, 5);
+
+        ArrayQueue<Song> queue = new ArrayQueue<Song>(10);
+        PlaylistCalculator calc = new PlaylistCalculator(queue, testPlaylists);
+
+        assertNull(calc.getPlaylistForSong(null));
+    }
+
+
+    /**
+     * Tests getPlaylistForSong when the playlist is full.
+     */
+    public void testGetPlaylistForSongWithFullPlaylist() {
+        Playlist[] testPlaylists = new Playlist[1];
+        testPlaylists[0] = new Playlist("B", 0, 0, 0, 100, 100, 100, 1);
+
+        Song firstSong = new Song("Song1", 20, 30, 40, "Pop");
+        Song secondSong = new Song("Song2", 25, 35, 45, "Rock");
+
+        testPlaylists[0].addSong(firstSong);
+
+        ArrayQueue<Song> queue = new ArrayQueue<Song>(10);
+        PlaylistCalculator calc = new PlaylistCalculator(queue, testPlaylists);
+
+        assertNull(calc.getPlaylistForSong(secondSong));
+    }
+
+
+    /**
+     * Tests getPlaylistForSong when the song is within playlist range.
+     */
+    public void testGetPlaylistForSongWithinRange() {
+        Playlist[] testPlaylists = new Playlist[1];
+        testPlaylists[0] = new Playlist("B", 0, 0, 0, 100, 100, 100, 5);
+
+        ArrayQueue<Song> queue = new ArrayQueue<Song>(10);
+        PlaylistCalculator calc = new PlaylistCalculator(queue, testPlaylists);
+
+        Song testSong = new Song("Song1", 20, 30, 40, "Pop");
+
+        assertEquals(testPlaylists[0], calc.getPlaylistForSong(testSong));
+    }
+
+
+    /**
+     * Tests getPlaylistForSong when the song is out of playlist range.
+     */
+    public void testGetPlaylistForSongOutOfRange() {
+        Playlist[] testPlaylists = new Playlist[1];
+        testPlaylists[0] = new Playlist("B", 50, 50, 50, 60, 60, 60, 5);
+
+        ArrayQueue<Song> queue = new ArrayQueue<Song>(10);
+        PlaylistCalculator calc = new PlaylistCalculator(queue, testPlaylists);
+
+        Song testSong = new Song("Song1", 20, 30, 40, "Pop");
+
+        assertNull(calc.getPlaylistForSong(testSong));
+    }
+    /**
+     * Tests getPlaylistForSong when the song is null.
+     */
+    public void testGetPlaylistForSongWithNullSong1() {
+
+        Playlist[] playlists = new Playlist[2];
+        playlists[0] = new Playlist("A", 0, 0, 0, 100, 100, 100, 5);
+        playlists[1] = new Playlist("B", 0, 0, 0, 100, 100, 100, 5);
+
+        ArrayQueue<Song> queue = new ArrayQueue<Song>(10);
+
+        PlaylistCalculator calc = new PlaylistCalculator(queue, playlists);
+
+        assertNull(calc.getPlaylistForSong(null));
+    }
 }

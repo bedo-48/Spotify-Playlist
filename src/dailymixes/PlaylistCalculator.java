@@ -161,15 +161,10 @@ public class PlaylistCalculator {
 
 
     /**
-     * Checks whether a playlist can accept a song.
-     * 
-     * @param playlist
-     *            playlist to test
-     * @param song
-     *            song to test
-     * @return true if acceptable
+     * Determines if a playlist can accept a given song.
      */
     private boolean canAccept(Playlist playlist, Song song) {
+
         if (playlist == null || song == null) {
             return false;
         }
@@ -183,26 +178,28 @@ public class PlaylistCalculator {
     }
 
 
-    /**
-     * Finds the eligible playlist with the highest ordering.
-     * 
-     * @param aSong
-     *            song to place
-     * @return best eligible playlist or null
-     */
     private Playlist getPlaylistWithMaximumCapacity(Song aSong) {
+
         if (aSong == null) {
             return null;
         }
 
-        Playlist[] copy = Arrays.copyOf(playlists, playlists.length);
-        Arrays.sort(copy);
+        Playlist best = null;
 
-        for (int i = copy.length - 1; i >= 0; i--) {
-            if (canAccept(copy[i], aSong)) {
-                return copy[i];
+        for (int i = 0; i < playlists.length; i++) {
+
+            Playlist current = playlists[i];
+
+            if (current != null && canAccept(current, aSong)) {
+
+                if (best == null || current.getCapacity() > best
+                    .getCapacity()) {
+                    best = current;
+                }
             }
         }
-        return null;
+
+        return best;
     }
+
 }
