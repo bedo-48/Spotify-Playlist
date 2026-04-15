@@ -306,4 +306,45 @@ public class PlaylistTest extends TestCase {
 
         assertTrue(p1.equals(p2));
     }
+
+
+    /**
+     * Tests compareTo when minGenreSet is different (minCompare != 0).
+     */
+    public void testCompareToDifferentMinGenre() {
+
+        Playlist p1 = new Playlist("A", 0, 0, 0, 100, 100, 100, 5);
+        Playlist p2 = new Playlist("A", 10, 0, 0, 100, 100, 100, 5);
+
+        assertTrue(p1.compareTo(p2) != 0);
+    }
+
+
+    /**
+     * Tests compareTo when minGenreSet is equal (minCompare == 0).
+     */
+    public void testCompareToEqualMinGenre() {
+
+        Playlist p1 = new Playlist("A", 0, 0, 0, 100, 100, 100, 5);
+        Playlist p2 = new Playlist("A", 0, 0, 0, 100, 100, 100, 5);
+
+        assertEquals(0, p1.compareTo(p2));
+    }
+
+
+    /**
+     * Tests equals when numberOfSongs is different.
+     */
+    public void testEqualsDifferentNumberOfSongs() {
+
+        Playlist p1 = new Playlist("A", 0, 0, 0, 100, 100, 100, 5);
+        Playlist p2 = new Playlist("A", 0, 0, 0, 100, 100, 100, 5);
+
+        Song s = new Song("Song1", 20, 30, 40, "Pop");
+
+        p1.addSong(s); // p1 has 1 song, p2 has 0
+
+        assertFalse(p1.equals(p2));
+    }
+
 }

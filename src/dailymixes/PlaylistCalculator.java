@@ -165,10 +165,6 @@ public class PlaylistCalculator {
      */
     private boolean canAccept(Playlist playlist, Song song) {
 
-        if (playlist == null || song == null) {
-            return false;
-        }
-
         if (playlist.isFull()) {
             return false;
         }
@@ -180,12 +176,7 @@ public class PlaylistCalculator {
 
     private Playlist getPlaylistWithMaximumCapacity(Song aSong) {
 
-        if (aSong == null) {
-            return null;
-        }
-
         Playlist best = null;
-
         for (int i = 0; i < playlists.length; i++) {
 
             Playlist current = playlists[i];

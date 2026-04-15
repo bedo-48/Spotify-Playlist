@@ -360,4 +360,95 @@ public class GenreSetTest extends TestCase {
         assertFalse(a.equals("hello"));
     }
 
+
+    /**
+     * Tests when pop is below minimum.
+     */
+    public void testIsWithinRangePopBelowMin1() {
+        GenreSet min = new GenreSet(20, 20, 20);
+        GenreSet max = new GenreSet(80, 80, 80);
+
+        GenreSet test = new GenreSet(10, 50, 50);
+
+        assertFalse(test.isWithinRange(min, max));
+    }
+
+
+    /**
+     * Tests when pop is above maximum.
+     */
+    public void testIsWithinRangePopAboveMax1() {
+        GenreSet min = new GenreSet(20, 20, 20);
+        GenreSet max = new GenreSet(80, 80, 80);
+
+        GenreSet test = new GenreSet(90, 50, 50);
+
+        assertFalse(test.isWithinRange(min, max));
+    }
+
+
+    /**
+     * Tests when rock is below minimum.
+     */
+    public void testIsWithinRangeRockBelowMin() {
+        GenreSet min = new GenreSet(20, 20, 20);
+        GenreSet max = new GenreSet(80, 80, 80);
+
+        GenreSet test = new GenreSet(50, 10, 50);
+
+        assertFalse(test.isWithinRange(min, max));
+    }
+
+
+    /**
+     * Tests when rock is above maximum.
+     */
+    public void testIsWithinRangeRockAboveMax() {
+        GenreSet min = new GenreSet(20, 20, 20);
+        GenreSet max = new GenreSet(80, 80, 80);
+
+        GenreSet test = new GenreSet(50, 90, 50);
+
+        assertFalse(test.isWithinRange(min, max));
+    }
+
+
+    /**
+     * Tests when country is below minimum.
+     */
+    public void testIsWithinRangeCountryBelowMin() {
+        GenreSet min = new GenreSet(20, 20, 20);
+        GenreSet max = new GenreSet(80, 80, 80);
+
+        GenreSet test = new GenreSet(50, 50, 10);
+
+        assertFalse(test.isWithinRange(min, max));
+    }
+
+
+    /**
+     * Tests when country is above maximum.
+     */
+    public void testIsWithinRangeCountryAboveMax() {
+        GenreSet min = new GenreSet(20, 20, 20);
+        GenreSet max = new GenreSet(80, 80, 80);
+
+        GenreSet test = new GenreSet(50, 50, 90);
+
+        assertFalse(test.isWithinRange(min, max));
+    }
+
+
+    /**
+     * Tests when all values are within range.
+     */
+    public void testIsWithinRangeTrue11() {
+        GenreSet min = new GenreSet(20, 20, 20);
+        GenreSet max = new GenreSet(80, 80, 80);
+
+        GenreSet test = new GenreSet(40, 50, 60);
+
+        assertTrue(test.isWithinRange(min, max));
+    }
+
 }

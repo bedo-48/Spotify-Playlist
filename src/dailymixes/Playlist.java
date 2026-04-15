@@ -238,7 +238,7 @@ public class Playlist implements Comparable<Playlist> {
         }
 
         if (obj == null || this.getClass() != obj.getClass()) {
-            return false;
+            return false; 
         }
 
         Playlist other = (Playlist)obj;

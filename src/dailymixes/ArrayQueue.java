@@ -19,6 +19,9 @@ public class ArrayQueue<T> implements QueueInterface<T> {
     private int enqueueIndex;
     private int size;
 
+    /**
+     * Default capacity used when creating an ArrayQueue.
+     */
     public static final int DEFAULT_CAPACITY = 20;
 
     /**
